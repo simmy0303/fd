@@ -1,0 +1,11 @@
+# Local secrets and runtime data (each installation creates its own)
+.env
+data/
+
+# Not part of the code base
+docs/video/
+docs/PROJECT_GUIDE.md
+docs/PROJECT_GUIDE.pdf
+STATE.md
+
+.DS_Store

@@ -1,0 +1,8 @@
+.env
+.git
+data/
+**/bin/
+**/obj/
+**/node_modules/
+frontend/dist/
+*.log

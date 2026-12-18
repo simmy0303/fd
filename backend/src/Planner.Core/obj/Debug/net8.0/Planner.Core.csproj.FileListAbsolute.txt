@@ -1,0 +1,11 @@
+/Users/shivansh/Downloads/fd-planner/backend/src/Planner.Core/bin/Debug/net8.0/Planner.Core.deps.json
+/Users/shivansh/Downloads/fd-planner/backend/src/Planner.Core/bin/Debug/net8.0/Planner.Core.dll
+/Users/shivansh/Downloads/fd-planner/backend/src/Planner.Core/bin/Debug/net8.0/Planner.Core.pdb
+/Users/shivansh/Downloads/fd-planner/backend/src/Planner.Core/obj/Debug/net8.0/Planner.Core.GeneratedMSBuildEditorConfig.editorconfig
+/Users/shivansh/Downloads/fd-planner/backend/src/Planner.Core/obj/Debug/net8.0/Planner.Core.AssemblyInfoInputs.cache
+/Users/shivansh/Downloads/fd-planner/backend/src/Planner.Core/obj/Debug/net8.0/Planner.Core.AssemblyInfo.cs
+/Users/shivansh/Downloads/fd-planner/backend/src/Planner.Core/obj/Debug/net8.0/Planner.Core.csproj.CoreCompileInputs.cache
+/Users/shivansh/Downloads/fd-planner/backend/src/Planner.Core/obj/Debug/net8.0/Planner.Core.dll
+/Users/shivansh/Downloads/fd-planner/backend/src/Planner.Core/obj/Debug/net8.0/refint/Planner.Core.dll
+/Users/shivansh/Downloads/fd-planner/backend/src/Planner.Core/obj/Debug/net8.0/Planner.Core.pdb
+/Users/shivansh/Downloads/fd-planner/backend/src/Planner.Core/obj/Debug/net8.0/ref/Planner.Core.dll

@@ -1,0 +1,52 @@
+# SQL Server 2022 for the bank ledger (official Microsoft image), and optionally the bank itself.
+# Database only: docker compose up -d            (reads MSSQL_SA_PASSWORD from .env; see .env.example)
+# Bank too:      docker compose --profile app up -d --build   (after scripts/db-setup.sh and a certificate, see README)
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64   # Microsoft publishes amd64 only; Apple Silicon runs it under Rosetta (colima --vz-rosetta or Docker Desktop)
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?set MSSQL_SA_PASSWORD in .env}
+      MSSQL_PID: Developer
+    ports:
+      - "127.0.0.1:1433:1433"
+    volumes:
+      - mssql-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1' -b -o /dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  bank:
+    profiles: ["app"]
+    build: .
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      # Live mode as the least-privilege login created by scripts/db-setup.sh. Secrets come from .env / the environment.
+      ConnectionStrings__Bank: "Server=sqlserver,1433;Database=fdplanner;User Id=fdp_app;Password=${FDP_APP_PASSWORD:-};TrustServerCertificate=True;Encrypt=True"
+      Bank__AdminPassword: ${Bank__AdminPassword:-}
+      ASPNETCORE_URLS: "https://+:8443;http://+:8080"
+      ASPNETCORE_HTTPS_PORT: "8443"
+      Kestrel__Certificates__Default__Path: /certs/bank.pfx
+      Kestrel__Certificates__Default__Password: ${CERT_PASSWORD:-}
+      Email__PublicBaseUrl: ${Email__PublicBaseUrl:-https://localhost:8443}
+      Email__From: ${Email__From:-}
+      Email__Smtp__Host: ${Email__Smtp__Host:-}
+      Email__Smtp__Port: ${Email__Smtp__Port:-587}
+      Email__Smtp__User: ${Email__Smtp__User:-}
+      Email__Smtp__Password: ${Email__Smtp__Password:-}
+    ports:
+      - "127.0.0.1:8443:8443"
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - bank-data:/srv/data
+      - ./data/certs:/certs:ro
+    restart: unless-stopped
+
+volumes:
+  mssql-data:
+  bank-data:
