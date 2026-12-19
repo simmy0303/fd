@@ -86,7 +86,11 @@ public static class BankApp
         builder.Services.Configure<ForwardedHeadersOptions>(o =>
         {
             o.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
-            foreach (var p in proxies) o.KnownProxies.Add(System.Net.IPAddress.Parse(p));
+            // An entry is an address (10.0.0.5) or a network (10.0.0.0/8). Bank:ForwardLimit is the number of proxy hops (e.g. 2 for CDN + host).
+            foreach (var p in proxies)
+                if (p.Contains('/')) o.KnownNetworks.Add(Microsoft.AspNetCore.HttpOverrides.IPNetwork.Parse(p));
+                else o.KnownProxies.Add(System.Net.IPAddress.Parse(p));
+            o.ForwardLimit = cfg.GetValue("Bank:ForwardLimit", 1);
         });
         // Data-protection keys (cookies, reset tokens) persist across restarts.
         builder.Services.AddDataProtection().PersistKeysToFileSystem(new DirectoryInfo(cfg["Bank:KeysDirectory"] ?? Path.Combine(root, "data", "keys"))).SetApplicationName("fd-planner");
